@@ -116,6 +116,7 @@
             <option value="10">10</option>
             <option value="20">20</option>
             <option value="25">25</option>
+            <option value="30">30</option>
             <option value="35">35 (Simulacro Cliente)</option>
             <option value="45">45 (Simulacro Servidor)</option>
           </select>
@@ -246,10 +247,42 @@
       container.appendChild(allBtn);
     }
 
+    function pickBalanced(questions, limit) {
+      // Agrupa por tema y reparte equitativamente (round-robin) para asegurar preguntas de TODOS los temas
+      const byTopic = {};
+      questions.forEach(q => {
+        if (!byTopic[q.tema]) byTopic[q.tema] = [];
+        byTopic[q.tema].push(q);
+      });
+
+      const topicKeys = shuffle(Object.keys(byTopic));
+      topicKeys.forEach(t => {
+        byTopic[t] = shuffle(byTopic[t]);
+      });
+
+      const selected = [];
+      let added = true;
+      while (selected.length < limit && added) {
+        added = false;
+        for (const t of topicKeys) {
+          if (selected.length >= limit) break;
+          if (byTopic[t].length > 0) {
+            selected.push(byTopic[t].pop());
+            added = true;
+          }
+        }
+      }
+      return shuffle(selected);
+    }
+
     function startQuiz(questions) {
       const limitVal = document.getElementById("limit-select").value;
-      const shuffled = shuffle(questions);
-      pool = limitVal === "all" ? shuffled : shuffled.slice(0, parseInt(limitVal, 10));
+      if (limitVal === "all") {
+        pool = shuffle(questions);
+      } else {
+        const limit = parseInt(limitVal, 10);
+        pool = pickBalanced(questions, limit);
+      }
       currentIndex = 0;
       correctCount = 0;
       wrongCount = 0;
