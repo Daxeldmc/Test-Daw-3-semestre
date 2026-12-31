@@ -1,5 +1,5 @@
 // Banco completo de preguntas - Desarrollo Web en Entorno Cliente
-// Temas 1 al 7 completos (175 preguntas: 25 por tema)
+// Temas 1 al 7 + Extra práctica de código JS (200 preguntas: 25 por apartado)
 window.PREGUNTAS = window.PREGUNTAS || [];
 window.PREGUNTAS.push(
 {
@@ -2276,5 +2276,330 @@ window.PREGUNTAS.push(
   ],
   "correcta": 1,
   "explicacion": "CORS restringe las peticiones entre distintos orígenes salvo que el servidor incluya las cabeceras de permiso."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué muestra por consola el siguiente código?\nlet a = \"10\";\nlet b = 5;\nconsole.log(a + b);",
+  "opciones": [
+    "\"105\"",
+    "NaN",
+    "Error de tipos",
+    "15"
+  ],
+  "correcta": 0,
+  "explicacion": "Cuando uno de los operandos de + es un String, JavaScript concatena como texto: \"105\"."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué muestra por consola el siguiente código?\nlet a = \"10\";\nlet b = 5;\nconsole.log(a - b);",
+  "opciones": [
+    "5",
+    "\"105\"",
+    "NaN",
+    "\"5\""
+  ],
+  "correcta": 0,
+  "explicacion": "A diferencia de +, el operador resta (-) convierte la cadena numérica \"10\" a número y realiza 10 - 5 = 5."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué imprime este código?\nconsole.log(5 == \"5\", 5 === \"5\");",
+  "opciones": [
+    "true true",
+    "true false",
+    "false true",
+    "false false"
+  ],
+  "correcta": 1,
+  "explicacion": "== compara solo el valor (true), mientras que === exige que coincidan valor y tipo (false)."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué devuelve el siguiente fragmento?\nlet x;\nconsole.log(typeof x);",
+  "opciones": [
+    "\"undefined\"",
+    "\"null\"",
+    "\"object\"",
+    "\"empty\""
+  ],
+  "correcta": 0,
+  "explicacion": "Una variable declarada sin valor inicial tiene tipo y valor undefined."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué muestra por consola este código?\nlet n = null;\nconsole.log(n == undefined, n === undefined);",
+  "opciones": [
+    "false false",
+    "Error de referencia",
+    "true false",
+    "true true"
+  ],
+  "correcta": 2,
+  "explicacion": "Con == null y undefined se consideran equivalentes (true), pero son tipos distintos, así que === da false."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué secuencia imprime este bucle?\nlet v = 3;\nwhile (v > 0) { console.log(v--); }",
+  "opciones": [
+    "3, 2, 1, 0",
+    "Bucle infinito",
+    "2, 1, 0",
+    "3, 2, 1"
+  ],
+  "correcta": 3,
+  "explicacion": "v-- (post-decremento) muestra primero el valor actual (3, luego 2, luego 1) y después resta 1."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué secuencia imprime este bucle con pre-decremento?\nlet v = 3;\nwhile (v > 0) { console.log(--v); }",
+  "opciones": [
+    "No imprime nada",
+    "3, 2, 1",
+    "3, 2, 1, 0",
+    "2, 1, 0"
+  ],
+  "correcta": 3,
+  "explicacion": "--v resta 1 ANTES de imprimir: entra con 3 (imprime 2), luego 2 (imprime 1) y luego 1 (imprime 0)."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué valor imprime 's' al finalizar el bucle?\nlet s = 0;\nfor (let i = 1; i <= 4; i++) {\n  if (i === 3) continue;\n  s += i;\n}\nconsole.log(s);",
+  "opciones": [
+    "7",
+    "10",
+    "6",
+    "3"
+  ],
+  "correcta": 0,
+  "explicacion": "continue salta la iteración cuando i === 3, por lo que suma 1 + 2 + 4 = 7."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué valor imprime 's' al finalizar el bucle?\nlet s = 0;\nfor (let i = 1; i <= 5; i++) {\n  if (i === 3) break;\n  s += i;\n}\nconsole.log(s);",
+  "opciones": [
+    "15",
+    "12",
+    "6",
+    "3"
+  ],
+  "correcta": 3,
+  "explicacion": "break detiene completamente el bucle cuando i llega a 3, así que solo ha sumado 1 + 2 = 3."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué imprime el siguiente código?\nlet i = 5;\ndo {\n  i++;\n} while (i < 5);\nconsole.log(i);",
+  "opciones": [
+    "5",
+    "6",
+    "0",
+    "4"
+  ],
+  "correcta": 1,
+  "explicacion": "do...while ejecuta el bloque al menos una vez antes de evaluar la condición, así que i pasa de 5 a 6."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué muestra este código sobre arrays?\nconst arr = [10, 20, 30];\nconst x = arr.pop();\nconsole.log(x, arr.length);",
+  "opciones": [
+    "10 2",
+    "30 2",
+    "30 3",
+    "20 2"
+  ],
+  "correcta": 1,
+  "explicacion": "pop() elimina y devuelve el último elemento (30), dejando el array con longitud 2."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué imprime el siguiente código?\nconst arr = [\"a\", \"b\", \"c\"];\narr.unshift(\"z\");\nconsole.log(arr[0], arr.length);",
+  "opciones": [
+    "\"a\" 4",
+    "\"z\" 4",
+    "\"c\" 4",
+    "\"z\" 3"
+  ],
+  "correcta": 1,
+  "explicacion": "unshift() inserta \"z\" al principio del array (índice 0), subiendo su longitud a 4."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué muestra por consola este código?\nconst arr = [1, 2, 3, 4];\nconst res = arr.slice(1, 3);\nconsole.log(res, arr.length);",
+  "opciones": [
+    "[2, 3] 2",
+    "[2, 3, 4] 4",
+    "[1, 2, 3] 1",
+    "[2, 3] 4"
+  ],
+  "correcta": 3,
+  "explicacion": "slice(1, 3) copia desde índice 1 hasta 3 (sin incluir el 3 -> [2, 3]) y NO modifica el array original (sigue midiendo 4)."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué devuelve el siguiente código?\nconst nums = [1, 2, 3, 4];\nconsole.log(nums.filter(n => n % 2 === 0));",
+  "opciones": [
+    "[false, true, false, true]",
+    "[1, 3]",
+    "[2, 4]",
+    "2"
+  ],
+  "correcta": 2,
+  "explicacion": "filter() crea un nuevo array únicamente con los elementos pares (resto al dividir entre 2 igual a 0)."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué imprime este código?\nconst nums = [2, 4, 6];\nconsole.log(nums.map(n => n / 2));",
+  "opciones": [
+    "6",
+    "[1, 2]",
+    "[1, 2, 3]",
+    "[2, 4, 6]"
+  ],
+  "correcta": 2,
+  "explicacion": "map() transforma cada elemento dividiéndolo entre 2 y devuelve un nuevo array de igual longitud."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué resultado imprime esta línea?\nconsole.log(parseInt(\"25px\") + 5);",
+  "opciones": [
+    "25",
+    "\"25px5\"",
+    "30",
+    "NaN"
+  ],
+  "correcta": 2,
+  "explicacion": "parseInt(\"25px\") extrae el número entero inicial 25, y al sumarle 5 resulta 30."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué imprime la siguiente comprobación?\nconsole.log(isNaN(\"hola\"), isNaN(\"42\"));",
+  "opciones": [
+    "false true",
+    "false false",
+    "true true",
+    "true false"
+  ],
+  "correcta": 3,
+  "explicacion": "\"hola\" no es convertible a número (true), mientras que \"42\" sí equivale a un número (false)."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué valor muestra por consola?\nconsole.log(Math.abs(\"-7\") + Math.floor(2.9));",
+  "opciones": [
+    "10",
+    "9",
+    "-5",
+    "NaN"
+  ],
+  "correcta": 1,
+  "explicacion": "Math.abs(\"-7\") devuelve 7 y Math.floor(2.9) redondea hacia abajo a 2; 7 + 2 = 9."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué muestra este código con cadenas?\nconst txt = \"DAW\";\nconsole.log(txt.length, txt[1]);",
+  "opciones": [
+    "3 \"A\"",
+    "3 \"D\"",
+    "2 \"A\"",
+    "3 \"W\""
+  ],
+  "correcta": 0,
+  "explicacion": "La longitud de \"DAW\" es 3 y como los índices empiezan en 0, txt[1] es \"A\"."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué imprime este código?\nfunction saluda(nombre) {\n  let msg = \"Hola \" + nombre;\n}\nconsole.log(saluda(\"Ana\"));",
+  "opciones": [
+    "\"Hola Ana\"",
+    "Error de sintaxis",
+    "undefined",
+    "null"
+  ],
+  "correcta": 2,
+  "explicacion": "La función no tiene sentencia return, por lo que devuelve undefined automáticamente."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué resultado imprime esta función flecha?\nconst doble = x => x * 2;\nconsole.log(doble(4) + 1);",
+  "opciones": [
+    "undefined",
+    "8",
+    "9",
+    "10"
+  ],
+  "correcta": 2,
+  "explicacion": "doble(4) devuelve 8 de forma implícita; 8 + 1 = 9."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué devuelve esta validación con expresión regular?\nconst re = /^\\d{3}$/;\nconsole.log(re.test(\"123\"), re.test(\"1234\"));",
+  "opciones": [
+    "false true",
+    "false false",
+    "true true",
+    "true false"
+  ],
+  "correcta": 3,
+  "explicacion": "^ y $ exigen inicio y fin exactos con 3 dígitos; \"123\" cumple (true), pero \"1234\" tiene 4 dígitos (false)."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué imprime este código con JSON?\nconst obj = JSON.parse('{\"curso\":\"DAW\",\"num\":2}');\nconsole.log(obj.curso);",
+  "opciones": [
+    "undefined",
+    "Error de JSON",
+    "\"DAW\"",
+    "\"curso\""
+  ],
+  "correcta": 2,
+  "explicacion": "JSON.parse() transforma el string JSON en un objeto JavaScript accesible mediante obj.curso."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué se verá en pantalla tras ejecutar este código DOM?\nconst el = document.getElementById(\"caja\");\nel.textContent = \"<b>Hola</b>\";",
+  "opciones": [
+    "Se borra el elemento #caja",
+    "La palabra Hola en negrita",
+    "Nada, porque textContent da error con etiquetas",
+    "El texto literal \"<b>Hola</b>\" sin aplicar negrita"
+  ],
+  "correcta": 3,
+  "explicacion": "textContent inserta siempre texto plano sin interpretar HTML (para interpretar etiquetas se usa innerHTML)."
+},
+{
+  "asignatura": "Entorno Cliente",
+  "tema": "💻 Extra: Práctica de código (JS)",
+  "pregunta": "¿Qué efecto tiene este manejador de eventos en un formulario?\nform.addEventListener(\"submit\", e => {\n  e.preventDefault();\n});",
+  "opciones": [
+    "Envía el formulario dos veces seguidas",
+    "Borra todos los campos del formulario",
+    "Evita el envío tradicional y la recarga de la página al pulsar Enviar",
+    "Desactiva todos los clics del ratón en la web"
+  ],
+  "correcta": 2,
+  "explicacion": "e.preventDefault() cancela la acción por defecto del evento submit, clave para validar con JS o enviar por AJAX/fetch."
 }
 );
