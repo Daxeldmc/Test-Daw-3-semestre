@@ -237,3 +237,194 @@
       { asignatura: "Entorno Servidor", tema: "Tema 4: Sesiones y seguridad", pregunta: "¿Cuál es el objetivo de las pruebas unitarias?", opciones: ["Probar funciones o módulos de forma aislada", "Diseñar logotipos", "Subir por FTP", "Configurar DNS"], correcta: 0, explicacion: "Validan la lógica de cada unidad." },
       { asignatura: "Entorno Servidor", tema: "Tema 5: MVC", pregunta: "¿Cuáles son las capas del patrón MVC?", opciones: ["Modelo, Vista y Controlador", "Módulo, Variable y Clase", "MySQL, HTML y CSS", "Memoria, Vídeo y Caché"], correcta: 0, explicacion: "Separa datos, interfaz y control." },
       { asignatura: "Entorno Servidor", tema: "Tema 5: MVC", pregunta: "¿Qué capa MVC gestiona los datos y la BD?", opciones: ["Modelo", "Vista", "Controlador", "Router"], correcta: 0, explicacion: "El Modelo encapsula lógica de negocio y datos." },
+      { asignatura: "Entorno Servidor", tema: "Tema 5: MVC", pregunta: "¿Qué capa MVC muestra la interfaz al usuario?", opciones: ["Modelo", "Vista", "Controlador", "API"], correcta: 1, explicacion: "La Vista renderiza la presentación." },
+      { asignatura: "Entorno Servidor", tema: "Tema 5: MVC", pregunta: "¿Qué capa MVC recibe la petición y coordina Modelo y Vista?", opciones: ["Modelo", "Vista", "Controlador", "CSS"], correcta: 2, explicacion: "El Controlador intermedia entre ambos." },
+      { asignatura: "Entorno Servidor", tema: "Tema 6: Servicios web", pregunta: "¿Qué formato de intercambio de datos es el más habitual en APIs REST?", opciones: ["JSON", "BMP", "DOCX", "WAV"], correcta: 0, explicacion: "JSON es ligero y fácil de parsear." },
+      { asignatura: "Entorno Servidor", tema: "Tema 6: Servicios web", pregunta: "¿Qué verbo HTTP se usa normalmente en REST para crear un recurso?", opciones: ["GET", "POST", "DELETE", "HEAD"], correcta: 1, explicacion: "POST crea nuevos recursos." },
+      { asignatura: "Entorno Servidor", tema: "Tema 6: Servicios web", pregunta: "¿Qué verbo HTTP elimina un recurso en REST?", opciones: ["GET", "POST", "PUT", "DELETE"], correcta: 3, explicacion: "DELETE solicita el borrado." },
+
+      // ==================== DESPLIEGUE DE APLICACIONES WEB (30) ====================
+      { asignatura: "Despliegue Web", tema: "Servidores web y XAMPP", pregunta: "¿Qué componentes agrupa XAMPP?", opciones: ["Apache, MariaDB/MySQL, PHP y Perl", "Nginx, MongoDB y Python", "Docker y Java", "Git y WordPress"], correcta: 0, explicacion: "Stack local clásico multiplataforma." },
+      { asignatura: "Despliegue Web", tema: "Servidores web y XAMPP", pregunta: "¿Qué puerto usa HTTP por defecto?", opciones: ["21", "80", "443", "3306"], correcta: 1, explicacion: "80 es HTTP; 443 es HTTPS." },
+      { asignatura: "Despliegue Web", tema: "Servidores web y XAMPP", pregunta: "¿Qué puerto usa HTTPS por defecto?", opciones: ["22", "80", "443", "8080"], correcta: 2, explicacion: "443 es el puerto estándar cifrado." },
+      { asignatura: "Despliegue Web", tema: "Servidores web y XAMPP", pregunta: "¿Qué puerto usa MySQL/MariaDB por defecto?", opciones: ["21", "80", "443", "3306"], correcta: 3, explicacion: "3306 es el puerto habitual." },
+      { asignatura: "Despliegue Web", tema: "Servidores web y XAMPP", pregunta: "¿Qué carpeta de XAMPP contiene las webs publicadas en local?", opciones: ["htdocs", "bin", "logs", "tmp"], correcta: 0, explicacion: "Todo lo que pongas en htdocs se sirve en localhost." },
+      { asignatura: "Despliegue Web", tema: "Servidores web y XAMPP", pregunta: "¿Qué archivo configura directivas por directorio en Apache?", opciones: [".htaccess", ".gitignore", "package.json", "index.php"], correcta: 0, explicacion: ".htaccess permite reglas de reescritura y acceso." },
+      { asignatura: "Despliegue Web", tema: "Servidores web y XAMPP", pregunta: "¿Qué servidor web es conocido por su alto rendimiento como proxy inverso?", opciones: ["Nginx", "Notepad", "Excel", "FileZilla"], correcta: 0, explicacion: "Nginx destaca por concurrencia y eficiencia." },
+      { asignatura: "Despliegue Web", tema: "Servidores web y XAMPP", pregunta: "¿Qué servidor se usa habitualmente para aplicaciones Java (JSP/Servlets)?", opciones: ["Apache Tomcat", "FileZilla", "MySQL", "Git"], correcta: 0, explicacion: "Tomcat es un contenedor de servlets Java." },
+      { asignatura: "Despliegue Web", tema: "DNS y FTP", pregunta: "¿Qué servicio traduce nombres de dominio a direcciones IP?", opciones: ["DNS", "FTP", "SSH", "SMTP"], correcta: 0, explicacion: "Domain Name System." },
+      { asignatura: "Despliegue Web", tema: "DNS y FTP", pregunta: "¿Qué puerto usa FTP por defecto?", opciones: ["21", "22", "80", "443"], correcta: 0, explicacion: "21 es control FTP; 22 es SSH/SFTP." },
+      { asignatura: "Despliegue Web", tema: "DNS y FTP", pregunta: "¿Qué protocolo permite transferencia cifrada de archivos sobre SSH?", opciones: ["SFTP", "HTTP", "DNS", "DHCP"], correcta: 0, explicacion: "SFTP viaja cifrado por el puerto 22." },
+      { asignatura: "Despliegue Web", tema: "DNS y FTP", pregunta: "¿Qué registro DNS apunta un dominio a una dirección IPv4?", opciones: ["A", "MX", "TXT", "NS"], correcta: 0, explicacion: "A = IPv4; AAAA = IPv6." },
+      { asignatura: "Despliegue Web", tema: "DNS y FTP", pregunta: "¿Qué registro DNS define los servidores de correo?", opciones: ["A", "CNAME", "MX", "PTR"], correcta: 2, explicacion: "MX = Mail Exchange." },
+      { asignatura: "Despliegue Web", tema: "DNS y FTP", pregunta: "¿Qué registro DNS crea un alias hacia otro dominio?", opciones: ["CNAME", "MX", "SOA", "AAAA"], correcta: 0, explicacion: "CNAME apunta a otro nombre de dominio." },
+      { asignatura: "Despliegue Web", tema: "Control de versiones (Git)", pregunta: "¿Qué es un Repositorio en control de versiones?", opciones: ["Un .zip", "El almacén del historial y versiones", "Un navegador", "Un error"], correcta: 1, explicacion: "Guarda todas las revisiones del proyecto." },
+      { asignatura: "Despliegue Web", tema: "Control de versiones (Git)", pregunta: "¿Qué es una Rama (Branch)?", opciones: ["Una línea independiente de desarrollo", "Un parche", "Un conflicto", "Un backup"], correcta: 0, explicacion: "Permite trabajar en paralelo sin afectar main." },
+      { asignatura: "Despliegue Web", tema: "Control de versiones (Git)", pregunta: "¿Qué ocurre cuando dos cambios en el mismo archivo son incompatibles?", opciones: ["Conflicto", "Se borra el repo", "Se comprime", "Se ignora"], correcta: 0, explicacion: "Hay que resolverlo manualmente." },
+      { asignatura: "Despliegue Web", tema: "Control de versiones (Git)", pregunta: "¿Qué es un parche (patch)?", opciones: ["Lista de cambios al comparar revisiones", "Un servidor DNS", "Un puerto", "Un dominio"], correcta: 0, explicacion: "Recoge las diferencias entre versiones." },
+      { asignatura: "Despliegue Web", tema: "Control de versiones (Git)", pregunta: "¿Qué comando crea un repositorio Git vacío en la carpeta actual?", opciones: ["git init", "git start", "git new", "git open"], correcta: 0, explicacion: "Inicializa la carpeta .git." },
+      { asignatura: "Despliegue Web", tema: "Control de versiones (Git)", pregunta: "¿Qué comando descarga una copia de un repositorio remoto?", opciones: ["git clone", "git pull-new", "git copy", "git save"], correcta: 0, explicacion: "git clone descarga todo el historial." },
+      { asignatura: "Despliegue Web", tema: "Control de versiones (Git)", pregunta: "¿Qué comando muestra el estado actual de los archivos en Git?", opciones: ["git status", "git info", "git check", "git view"], correcta: 0, explicacion: "Indica archivos modificados y preparados." },
+      { asignatura: "Despliegue Web", tema: "Control de versiones (Git)", pregunta: "¿Qué comando añade archivos al área de preparación (staging)?", opciones: ["git add", "git push", "git commit", "git stage"], correcta: 0, explicacion: "git add prepara los cambios para el commit." },
+      { asignatura: "Despliegue Web", tema: "Control de versiones (Git)", pregunta: "¿Qué comando guarda una instantánea (commit) en el historial local?", opciones: ["git commit", "git push", "git save", "git send"], correcta: 0, explicacion: "Crea una nueva revisión local." },
+      { asignatura: "Despliegue Web", tema: "Control de versiones (Git)", pregunta: "¿Qué comando sube los commits locales al repositorio remoto?", opciones: ["git push", "git pull", "git clone", "git add"], correcta: 0, explicacion: "Sincroniza el remoto con tus cambios locales." },
+      { asignatura: "Despliegue Web", tema: "Control de versiones (Git)", pregunta: "¿Qué comando trae y fusiona cambios desde el remoto?", opciones: ["git pull", "git push", "git init", "git rm"], correcta: 0, explicacion: "Equivale a fetch + merge." },
+      { asignatura: "Despliegue Web", tema: "Control de versiones (Git)", pregunta: "¿Qué archivo indica a Git qué ficheros o carpetas debe ignorar?", opciones: [".gitignore", ".htaccess", "README.md", "config.xml"], correcta: 0, explicacion: "Útil para no subir node_modules o contraseñas." },
+      { asignatura: "Despliegue Web", tema: "Seguridad y Docker", pregunta: "¿Qué tecnología permite empaquetar una app y sus dependencias en contenedores?", opciones: ["Docker", "FTP", "CSS", "HTML"], correcta: 0, explicacion: "Asegura el mismo entorno en desarrollo y producción." },
+      { asignatura: "Despliegue Web", tema: "Seguridad y Docker", pregunta: "¿Qué protocolo asegura la navegación web con cifrado TLS/SSL?", opciones: ["HTTPS", "HTTP", "FTP", "Telnet"], correcta: 0, explicacion: "Cifra el tráfico entre cliente y servidor." },
+      { asignatura: "Despliegue Web", tema: "Seguridad y Docker", pregunta: "¿Qué código de estado HTTP indica 'No encontrado'?", opciones: ["200", "301", "404", "500"], correcta: 2, explicacion: "404 Not Found." },
+      { asignatura: "Despliegue Web", tema: "Seguridad y Docker", pregunta: "¿Qué código de estado HTTP indica 'Error interno del servidor'?", opciones: ["200", "403", "404", "500"], correcta: 3, explicacion: "500 Internal Server Error." }
+    ];
+
+    const ICONOS = {
+      "Entorno Cliente": "📄",
+      "Diseño de Interfaces": "🎨",
+      "Entorno Servidor": "🖥️",
+      "Despliegue Web": "🪶"
+    };
+    let currentSubject = null, pool = [], currentIndex = 0, correctCount = 0, wrongCount = 0, wrongList = [];
+
+    const subjectsView = document.getElementById("subjects-view");
+    const topicsView = document.getElementById("topics-view");
+    const quizView = document.getElementById("quiz-view");
+    const resultView = document.getElementById("result-view");
+
+    function showSubjects() {
+      subjectsView.classList.remove("hidden");
+      topicsView.classList.add("hidden");
+      quizView.classList.add("hidden");
+      resultView.classList.add("hidden");
+      document.getElementById("total-banner").textContent = `${PREGUNTAS.length} preguntas disponibles en total`;
+
+      const container = document.getElementById("subject-buttons");
+      container.innerHTML = "";
+      const asignaturas = [...new Set(PREGUNTAS.map(p => p.asignatura))];
+
+      asignaturas.forEach(asig => {
+        const list = PREGUNTAS.filter(p => p.asignatura === asig);
+        const numTemas = new Set(list.map(p => p.tema)).size;
+        const btn = document.createElement("button");
+        btn.className = "btn btn-subject";
+        btn.innerHTML = `<span>${ICONOS[asig] || "📘"} ${asig}</span><span class="sub-meta">${numTemas} temas · ${list.length} preguntas</span>`;
+        btn.onclick = () => showTopics(asig);
+        container.appendChild(btn);
+      });
+    }
+
+    function showTopics(asig) {
+      currentSubject = asig;
+      subjectsView.classList.add("hidden");
+      quizView.classList.add("hidden");
+      resultView.classList.add("hidden");
+      topicsView.classList.remove("hidden");
+
+      document.getElementById("current-subject-title").textContent = `${ICONOS[asig] || "📘"} ${asig}`;
+      const container = document.getElementById("topic-buttons");
+      container.innerHTML = "";
+
+      const list = PREGUNTAS.filter(p => p.asignatura === asig);
+      const temas = [...new Set(list.map(p => p.tema))];
+
+      temas.forEach(tema => {
+        const qs = list.filter(p => p.tema === tema);
+        const btn = document.createElement("button");
+        btn.className = "btn";
+        btn.textContent = `${tema} (${qs.length})`;
+        btn.onclick = () => startQuiz(qs);
+        container.appendChild(btn);
+      });
+
+      const allBtn = document.createElement("button");
+      allBtn.className = "btn btn-all";
+      allBtn.textContent = `🎲 Test general de ${asig} (${list.length})`;
+      allBtn.onclick = () => startQuiz(list);
+      container.appendChild(allBtn);
+    }
+
+    function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+    function startQuiz(questions) {
+      const limitVal = document.getElementById("limit-select").value;
+      const shuffled = shuffle(questions);
+      pool = limitVal === "all" ? shuffled : shuffled.slice(0, parseInt(limitVal, 10));
+      currentIndex = 0; correctCount = 0; wrongCount = 0; wrongList = [];
+      topicsView.classList.add("hidden");
+      resultView.classList.add("hidden");
+      quizView.classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = pool[currentIndex];
+      document.getElementById("quiz-meta-label").textContent = `${q.asignatura} · ${q.tema}`;
+      document.getElementById("quiz-counter").textContent = `${currentIndex + 1} / ${pool.length}`;
+      document.getElementById("progress-fill").style.width = `${(currentIndex / pool.length) * 100}%`;
+      document.getElementById("question-text").textContent = q.pregunta;
+
+      const optionsEl = document.getElementById("options");
+      optionsEl.innerHTML = "";
+      const feedbackEl = document.getElementById("feedback");
+      feedbackEl.className = "feedback"; feedbackEl.textContent = "";
+      document.getElementById("next-btn").classList.add("hidden");
+
+      const letras = ["a", "b", "c", "d"];
+      q.opciones.forEach((op, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = `${letras[idx]}) ${op}`;
+        btn.onclick = () => checkAnswer(idx, btn);
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selectedIdx, btn) {
+      const q = pool[currentIndex];
+      const allBtns = document.querySelectorAll(".option");
+      allBtns.forEach(b => (b.disabled = true));
+      const feedbackEl = document.getElementById("feedback");
+      if (selectedIdx === q.correcta) {
+        correctCount++;
+        btn.classList.add("correct");
+        feedbackEl.className = "feedback ok";
+        feedbackEl.textContent = `✅ ¡Bien! ${q.explicacion}`;
+      } else {
+        wrongCount++;
+        wrongList.push(q);
+        btn.classList.add("wrong");
+        allBtns[q.correcta].classList.add("correct");
+        feedbackEl.className = "feedback bad";
+        feedbackEl.textContent = `❌ Fallo. ${q.explicacion}`;
+      }
+      const nextBtn = document.getElementById("next-btn");
+      nextBtn.textContent = currentIndex === pool.length - 1 ? "Ver resultado →" : "Siguiente →";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex < pool.length) renderQuestion();
+      else showResult();
+    }
+
+    function showResult() {
+      quizView.classList.add("hidden");
+      resultView.classList.remove("hidden");
+      const penalty = document.getElementById("penalty-mode").checked;
+      const net = penalty ? Math.max(0, correctCount - wrongCount * 0.25) : correctCount;
+      const nota10 = ((net / pool.length) * 10).toFixed(2);
+      document.getElementById("score-big").textContent = `${nota10} / 10`;
+      document.getElementById("score-sub").textContent = penalty
+        ? `Aciertos: ${correctCount} | Fallos: ${wrongCount} (penalización: -${(wrongCount * 0.25).toFixed(2)})`
+        : `Aciertos: ${correctCount} de ${pool.length}`;
+      const retryBtn = document.getElementById("retry-wrong-btn");
+      if (wrongList.length > 0) {
+        retryBtn.classList.remove("hidden");
+        retryBtn.textContent = `Repasar fallos (${wrongList.length})`;
+      } else retryBtn.classList.add("hidden");
+    }
+
+    function retryWrong() { startQuiz(wrongList); }
+    showSubjects();
+  </script>
+</body>
+</html>
