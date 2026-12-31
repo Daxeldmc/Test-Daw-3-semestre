@@ -65,7 +65,7 @@
       overflow: hidden; margin-bottom: 16px;
     }
     .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.25s; }
-    .question-text { font-size: 1.08rem; line-height: 1.45; margin-bottom: 16px; }
+    .question-text { font-size: 1.08rem; line-height: 1.5; margin-bottom: 16px; white-space: pre-wrap; }
     .options { display: flex; flex-direction: column; gap: 10px; }
     .option {
       background: #0f172a; border: 1px solid var(--border); color: var(--text);
@@ -150,7 +150,7 @@
     </section>
   </div>
 
-  <!-- Banco modular de preguntas -->
+  <!-- Banco modular de preguntas: si falta algún archivo .js, los demás siguen cargando sin problema -->
   <script>window.PREGUNTAS = [];</script>
   <script src="cliente.js"></script>
   <script src="interfaces.js"></script>
@@ -177,6 +177,7 @@
     const quizView = document.getElementById("quiz-view");
     const resultView = document.getElementById("result-view");
 
+    // Algoritmo Fisher-Yates para mezcla aleatoria real
     function shuffle(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
