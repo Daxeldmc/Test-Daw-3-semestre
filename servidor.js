@@ -1,5 +1,5 @@
 // Banco completo de preguntas - Desarrollo Web en Entorno Servidor
-// Temas 1 al 9 completos (225 preguntas: 25 por tema)
+// Temas 1 al 9 + Extra práctica de código PHP/SQL (250 preguntas: 25 por apartado)
 window.PREGUNTAS = window.PREGUNTAS || [];
 window.PREGUNTAS.push(
 {
@@ -2926,5 +2926,330 @@ window.PREGUNTAS.push(
   ],
   "correcta": 2,
   "explicacion": "Un buen registro de logs permite diagnosticar rápido si el fallo está en tu petición o en el servicio remoto."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué imprime exactamente este código PHP?\n$curso = \"DAW\";\necho 'Módulo: $curso';",
+  "opciones": [
+    "Módulo: $curso",
+    "Error de sintaxis",
+    "Módulo: DAW",
+    "Módulo: "
+  ],
+  "correcta": 0,
+  "explicacion": "Las comillas simples ('...') NO interpretan variables en PHP; muestran el texto literalmente."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué imprime exactamente este código PHP?\n$curso = \"DAW\";\necho \"Módulo: $curso\";",
+  "opciones": [
+    "Módulo: DAW",
+    "DAW",
+    "Módulo: $curso",
+    "Error de variable"
+  ],
+  "correcta": 0,
+  "explicacion": "Las comillas dobles (\"...\") sí evalúan e interpolan el valor de la variable $curso."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué muestra por pantalla este código PHP?\necho \"10\" . \"5\";",
+  "opciones": [
+    "15",
+    "Error de tipos",
+    "10.5",
+    "105"
+  ],
+  "correcta": 3,
+  "explicacion": "En PHP el punto (.) es el operador de concatenación de cadenas, así que une \"10\" y \"5\" en \"105\"."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué muestra por pantalla este código PHP?\necho \"10\" + \"5\";",
+  "opciones": [
+    "15",
+    "NaN",
+    "105",
+    "10+5"
+  ],
+  "correcta": 0,
+  "explicacion": "El operador + en PHP siempre realiza suma numérica, convirtiendo ambas cadenas a números: 15."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué devuelve este código PHP?\n$a = 5;\n$b = \"5\";\nvar_dump($a == $b, $a === $b);",
+  "opciones": [
+    "bool(true) bool(false)",
+    "bool(false) bool(true)",
+    "bool(false) bool(false)",
+    "bool(true) bool(true)"
+  ],
+  "correcta": 0,
+  "explicacion": "== compara valor (true) y === compara valor y tipo (int vs string -> false)."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué imprime este código PHP?\n$x = 10;\n$x += 5;\necho ++$x;",
+  "opciones": [
+    "16",
+    "15",
+    "11",
+    "10"
+  ],
+  "correcta": 0,
+  "explicacion": "$x += 5 deja $x en 15, y ++$x (pre-incremento) suma 1 antes de imprimir: 16."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué imprime este código PHP?\n$x = 10;\necho $x++ . \" \" . $x;",
+  "opciones": [
+    "11 10",
+    "10 10",
+    "11 11",
+    "10 11"
+  ],
+  "correcta": 3,
+  "explicacion": "$x++ devuelve primero 10 y luego incrementa $x a 11 para la segunda lectura."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué devuelve esta comprobación en PHP?\n$a = \"\";\nvar_dump(isset($a), empty($a));",
+  "opciones": [
+    "bool(true) bool(true)",
+    "bool(false) bool(true)",
+    "bool(false) bool(false)",
+    "bool(true) bool(false)"
+  ],
+  "correcta": 0,
+  "explicacion": "isset($a) es true porque está definida y no es null; empty($a) es true porque una cadena vacía se considera vacía."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué imprime este código PHP con arrays?\n$colores = [\"rojo\", \"verde\", \"azul\"];\necho count($colores) . \"-\" . $colores[1];",
+  "opciones": [
+    "2-verde",
+    "3-azul",
+    "3-verde",
+    "3-rojo"
+  ],
+  "correcta": 2,
+  "explicacion": "count() devuelve 3 elementos y el índice 1 corresponde al segundo elemento: \"verde\"."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué imprime este array asociativo en PHP?\n$u = [\"nombre\" => \"Ana\", \"rol\" => \"admin\"];\necho $u[\"rol\"];",
+  "opciones": [
+    "Error de índice",
+    "rol",
+    "Ana",
+    "admin"
+  ],
+  "correcta": 3,
+  "explicacion": "Se accede al valor asociado a la clave \"rol\", que es \"admin\"."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué valor imprime este bucle foreach?\n$s = 0;\nforeach ([2, 4, 6] as $v) {\n  $s += $v;\n}\necho $s;",
+  "opciones": [
+    "246",
+    "12",
+    "6",
+    "3"
+  ],
+  "correcta": 1,
+  "explicacion": "foreach recorre cada número del array y acumula 2 + 4 + 6 = 12."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué imprime esta función con parámetro por defecto?\nfunction suma($a, $b = 10) {\n  return $a + $b;\n}\necho suma(5);",
+  "opciones": [
+    "5",
+    "15",
+    "10",
+    "Error: falta un argumento"
+  ],
+  "correcta": 1,
+  "explicacion": "Al no pasar el segundo argumento, $b toma su valor por defecto (10), devolviendo 5 + 10 = 15."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué imprime este código PHP (paso por referencia)?\nfunction inc(&$n) { $n += 5; }\n$x = 10;\ninc($x);\necho $x;",
+  "opciones": [
+    "5",
+    "Error de sintaxis",
+    "10",
+    "15"
+  ],
+  "correcta": 3,
+  "explicacion": "El símbolo & pasa la variable por referencia, modificando directamente el valor original de $x a 15."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué imprime este código PHP (paso por valor)?\nfunction inc($n) { $n += 5; }\n$x = 10;\ninc($x);\necho $x;",
+  "opciones": [
+    "null",
+    "15",
+    "10",
+    "5"
+  ],
+  "correcta": 2,
+  "explicacion": "Sin &, PHP pasa una copia de $x; los cambios dentro de la función no alteran la variable externa $x."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "Si un usuario accede a la URL:\nperfil.php?id=42&modo=edit\n¿Qué devuelve $_GET[\"id\"] en PHP?",
+  "opciones": [
+    "Error porque falta POST",
+    "\"42\"",
+    "null",
+    "\"edit\""
+  ],
+  "correcta": 1,
+  "explicacion": "Los parámetros de la query string llegan en $_GET como cadenas de texto."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Para qué sirve el resultado de esta línea PHP?\necho htmlspecialchars(\"<b>Hola</b>\");",
+  "opciones": [
+    "Genera un hash MD5 de la cadena",
+    "Imprime Hola en negrita interpretando la etiqueta <b>",
+    "Elimina la palabra Hola",
+    "Escapa < y > como entidades HTML (&lt;b&gt;Hola&lt;/b&gt;) para evitar ataques XSS"
+  ],
+  "correcta": 3,
+  "explicacion": "htmlspecialchars() neutraliza código HTML/JS inyectado por usuarios antes de mostrarlo en la página."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué imprime este código de autenticación en PHP?\n$h = password_hash(\"1234\", PASSWORD_DEFAULT);\nvar_dump(password_verify(\"1234\", $h));",
+  "opciones": [
+    "bool(true)",
+    "bool(false)",
+    "string(4) \"1234\"",
+    "Error: el hash cambia cada vez"
+  ],
+  "correcta": 0,
+  "explicacion": "Aunque password_hash() genere un hash distinto cada vez por la sal aleatoria, password_verify() sabe validarlo y devuelve true."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué efecto produce esta línea en PHP?\nsetcookie(\"tema\", \"oscuro\", time() - 3600);",
+  "opciones": [
+    "Crea la cookie \"tema\" válida durante 1 hora",
+    "Borra todas las variables de $_SESSION",
+    "Indica al navegador que elimine la cookie \"tema\" porque su fecha de expiración ya pasó",
+    "Cierra la conexión con MySQL"
+  ],
+  "correcta": 2,
+  "explicacion": "Enviar una cookie con una marca de tiempo pasada hace que el navegador la descarte."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué cadena genera este código de API REST en PHP?\necho json_encode([\"ok\" => true, \"total\" => 3]);",
+  "opciones": [
+    "<ok>true</ok><total>3</total>",
+    "{\"ok\":true,\"total\":3}",
+    "Array ( [ok] => 1 [total] => 3 )",
+    "[ok=>true,total=>3]"
+  ],
+  "correcta": 1,
+  "explicacion": "json_encode() serializa el array asociativo PHP a un objeto JSON válido."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué problema puede provocar este código PHP (sin output buffering activado)?\necho \"Hola\";\nsession_start();",
+  "opciones": [
+    "Aviso de 'headers already sent' por enviar salida HTML antes de iniciar la sesión",
+    "Destruye la base de datos",
+    "No pasa nada nunca",
+    "Imprime Hola dos veces"
+  ],
+  "correcta": 0,
+  "explicacion": "session_start(), header() y setcookie() deben invocarse antes de emitir cualquier salida al navegador."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué ocurre al ejecutar esta consulta SQL?\nUPDATE productos SET precio = 0;",
+  "opciones": [
+    "Borra la tabla productos completa",
+    "Actualiza el precio a 0 en TODAS las filas de la tabla productos",
+    "No modifica ninguna fila por faltar el WHERE",
+    "Solo cambia el primer producto"
+  ],
+  "correcta": 1,
+  "explicacion": "Un UPDATE sin cláusula WHERE se aplica sin filtro a todos los registros de la tabla."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué devuelve esta consulta SQL?\nSELECT nombre FROM alumnos\nWHERE nota >= 5\nORDER BY nota DESC LIMIT 1;",
+  "opciones": [
+    "El nombre del alumno aprobado con la nota más alta",
+    "El número total de alumnos",
+    "Todos los alumnos suspensos",
+    "El alumno aprobado con la nota más baja"
+  ],
+  "correcta": 0,
+  "explicacion": "Filtra aprobados (>= 5), ordena de mayor a menor (DESC) y se queda solo con el primero (LIMIT 1)."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué diferencia hay al ejecutar estas dos sentencias SQL?\n1) DELETE FROM pedidos WHERE id = 10;\n2) DROP TABLE pedidos;",
+  "opciones": [
+    "La 1 borra la base de datos entera",
+    "La 2 vacía las filas pero mantiene las columnas intactas",
+    "Ambas borran únicamente el registro 10",
+    "La 1 borra solo el registro con id 10; la 2 elimina la tabla pedidos completa y su estructura"
+  ],
+  "correcta": 3,
+  "explicacion": "DELETE (DML) elimina filas concretas; DROP TABLE (DDL) destruye toda la tabla."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Cómo queda la base de datos tras ejecutar este bloque SQL?\nBEGIN TRAN;\nUPDATE cuentas SET saldo = saldo - 50 WHERE id = 1;\nROLLBACK TRAN;",
+  "opciones": [
+    "El saldo queda permanentemente reducido en 50",
+    "Intacta: la resta de 50 se deshace y el saldo queda igual que antes de BEGIN TRAN",
+    "El saldo se multiplica por 50",
+    "Se borra la cuenta con id = 1"
+  ],
+  "correcta": 1,
+  "explicacion": "ROLLBACK revierte todas las operaciones pendientes de la transacción actual."
+},
+{
+  "asignatura": "Entorno Servidor",
+  "tema": "💻 Extra: Práctica de código (PHP/SQL)",
+  "pregunta": "¿Qué ventaja de seguridad clave aporta este código PDO?\n$stmt = $pdo->prepare(\"SELECT * FROM users WHERE email = ?\");\n$stmt->execute([$email]);",
+  "opciones": [
+    "Acelera la carga del archivo CSS",
+    "Previene ataques de inyección SQL separando la consulta de los parámetros",
+    "Evita tener que iniciar sesión",
+    "Cifra automáticamente la base de datos con HTTPS"
+  ],
+  "correcta": 1,
+  "explicacion": "Las consultas preparadas (prepare + execute) son la protección estándar frente a SQL Injection."
 }
 );
