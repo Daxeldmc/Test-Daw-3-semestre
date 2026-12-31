@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test DAW · 3º Semestre (120 Preguntas)</title>
+  <style>
+    :root {
+      --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
+      --primary: #3b82f6; --primary-hover: #2563eb; --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.15); --bad: #ef4444;
+      --bad-bg: rgba(239, 68, 68, 0.15); --border: #334155;
+      --purple: #8b5cf6; --purple-hover: #7c3aed;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text);
+      min-height: 100vh; display: flex; justify-content: center; padding: 20px 14px;
+    }
+    .container { width: 100%; max-width: 820px; }
+    header { text-align: center; margin-bottom: 22px; }
+    header h1 { font-size: 1.7rem; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.94rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; margin-bottom: 16px;
+    }
+    .card h3 { margin-bottom: 14px; font-size: 1.1rem; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px;
+    }
+    .btn {
+      background: var(--primary); color: #fff; border: none; border-radius: 10px;
+      padding: 13px 14px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      transition: background 0.15s, transform 0.08s; text-align: center;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn:active { transform: scale(0.98); }
+    .btn-subject {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+      text-align: left; padding: 16px; background: #0f172a; border: 1px solid var(--border);
+    }
+    .btn-subject:hover { border-color: var(--primary); background: #162032; }
+    .sub-meta { font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+    .btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-secondary:hover { background: #334155; }
+    .btn-all { background: var(--purple); }
+    .btn-all:hover { background: var(--purple-hover); }
+    .controls-row {
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+      margin-top: 16px; font-size: 0.88rem; color: var(--muted);
+    }
+    select {
+      background: #0f172a; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 10px;
+    }
+    .meta {
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; gap: 8px;
+    }
+    .progress-bar {
+      width: 100%; height: 6px; background: #0f172a; border-radius: 999px;
+      overflow: hidden; margin-bottom: 16px;
+    }
+    .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.25s; }
+    .question-text { font-size: 1.08rem; line-height: 1.45; margin-bottom: 16px; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option {
+      background: #0f172a; border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 12px 14px; text-align: left; font-size: 0.95rem;
+      cursor: pointer; transition: border-color 0.15s, background 0.15s;
+    }
+    .option:hover:not(:disabled) { border-color: var(--primary); }
+    .option.correct { background: var(--ok-bg); border-color: var(--ok); }
+    .option.wrong { background: var(--bad-bg); border-color: var(--bad); }
+    .option:disabled { cursor: default; }
+    .feedback {
+      margin-top: 14px; padding: 12px; border-radius: 10px; font-size: 0.9rem;
+      line-height: 1.4; display: none;
+    }
+    .feedback.ok { display: block; background: var(--ok-bg); border: 1px solid var(--ok); }
+    .feedback.bad { display: block; background: var(--bad-bg); border: 1px solid var(--bad); }
+    .actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+    .score-big { font-size: 2.5rem; font-weight: 800; text-align: center; margin: 10px 0 6px; }
+    .score-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎓 Test DAW · 3º Semestre</h1>
+      <p id="total-banner">120 preguntas · 4 asignaturas</p>
+    </header>
+
+    <section id="subjects-view" class="card">
+      <h3>Selecciona una asignatura</h3>
+      <div class="grid" id="subject-buttons"></div>
+    </section>
+
+    <section id="topics-view" class="card hidden">
+      <div class="meta">
+        <span id="current-subject-title" style="font-weight:600; color:var(--text); font-size:1rem;">Asignatura</span>
+        <button class="btn btn-secondary" style="padding:6px 12px; font-size:0.85rem;" onclick="showSubjects()">← Asignaturas</button>
+      </div>
+      <div class="grid" id="topic-buttons"></div>
+      <div class="controls-row">
+        <label><input type="checkbox" id="penalty-mode" checked /> Penalización real (-0.25 por fallo)</label>
+        <label>Límite:
+          <select id="limit-select">
+            <option value="all" selected>Todas</option>
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="30">30</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section id="quiz-view" class="card hidden">
+      <div class="meta">
+        <span id="quiz-meta-label">Asignatura · Tema</span>
+        <span id="quiz-counter">1 / 10</span>
+      </div>
+      <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+      <div id="question-text" class="question-text"></div>
+      <div id="options" class="options"></div>
+      <div id="feedback" class="feedback"></div>
+      <div class="actions">
+        <button class="btn btn-secondary" onclick="showTopics(currentSubject)">← Volver a temas</button>
+        <button id="next-btn" class="btn hidden" onclick="nextQuestion()">Siguiente →</button>
+      </div>
+    </section>
+
+    <section id="result-view" class="card hidden" style="text-align:center;">
+      <h3>¡Test completado!</h3>
+      <div id="score-big" class="score-big">0 / 10</div>
+      <div id="score-sub" class="score-sub"></div>
+      <div class="grid">
+        <button id="retry-wrong-btn" class="btn hidden" onclick="retryWrong()">Repasar fallos</button>
+        <button class="btn btn-secondary" onclick="showTopics(currentSubject)">Elegir otro tema</button>
+        <button class="btn btn-secondary" onclick="showSubjects()">Cambiar asignatura</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const PREGUNTAS = [
+      // ==================== ENTORNO CLIENTE (30) ====================
+      { asignatura: "Entorno Cliente", tema: "Tema 1: Arquitecturas", pregunta: "¿Dónde se ejecutan los programas encargados de realizar peticiones al servidor?", opciones: ["Máquina servidor", "Máquina cliente", "Router DNS", "Base de datos"], correcta: 1, explicacion: "El cliente (navegador) envía las peticiones HTTP al servidor." },
+      { asignatura: "Entorno Cliente", tema: "Tema 1: Arquitecturas", pregunta: "¿Cuál es la función principal de un navegador web?", opciones: ["Alojar la BD", "Presentar la información servida por el servidor", "Compilar PHP", "Crear tablas SQL"], correcta: 1, explicacion: "El navegador solicita y renderiza HTML/CSS/JS." },
+      { asignatura: "Entorno Cliente", tema: "Tema 1: Arquitecturas", pregunta: "¿Qué NO puede hacer JavaScript en entorno cliente por seguridad?", opciones: ["Validar formularios", "Modificar el DOM", "Escribir ficheros en el servidor", "Mostrar alertas"], correcta: 2, explicacion: "El sandbox del navegador impide acceso directo al sistema de ficheros." },
+      { asignatura: "Entorno Cliente", tema: "Tema 1: Arquitecturas", pregunta: "¿Qué capa gestiona JavaScript en entorno cliente?", opciones: ["Contenido", "Estructura", "Presentación", "Comportamiento"], correcta: 3, explicacion: "HTML es estructura, CSS presentación y JS comportamiento." },
+      { asignatura: "Entorno Cliente", tema: "Tema 1: Arquitecturas", pregunta: "¿Cuál es la forma recomendada de incluir JS en HTML?", opciones: ["En línea", "En un archivo .js externo", "Dentro de CSS", "En la URL"], correcta: 1, explicacion: "Separar JS en archivo externo mejora mantenimiento y reutilización." },
+      { asignatura: "Entorno Cliente", tema: "Tema 2: Sintaxis", pregunta: "¿Qué devuelve 5 === \"5\" en JavaScript?", opciones: ["true", "false", "undefined", "null"], correcta: 1, explicacion: "=== compara valor y tipo de dato." },
+      { asignatura: "Entorno Cliente", tema: "Tema 2: Sintaxis", pregunta: "¿Qué palabra clave se recomienda para variables que cambian de valor?", opciones: ["var", "let", "const", "static"], correcta: 1, explicacion: "let tiene ámbito de bloque y permite reasignación." },
+      { asignatura: "Entorno Cliente", tema: "Tema 2: Sintaxis", pregunta: "¿Qué tipo tiene una variable declarada sin valor (let x;)?", opciones: ["null", "undefined", "NaN", "false"], correcta: 1, explicacion: "undefined indica ausencia de valor inicial." },
+      { asignatura: "Entorno Cliente", tema: "Tema 2: Sintaxis", pregunta: "¿Qué operador lógico exige que se cumplan ambas condiciones?", opciones: ["||", "&&", "!", "=="], correcta: 1, explicacion: "&& es el AND lógico." },
+      { asignatura: "Entorno Cliente", tema: "Tema 2: Sintaxis", pregunta: "¿Qué función muestra mensajes en la consola de DevTools?", opciones: ["alert()", "prompt()", "console.log()", "confirm()"], correcta: 2, explicacion: "console.log() imprime en la consola sin bloquear la interfaz." },
+      { asignatura: "Entorno Cliente", tema: "Tema 3: BOM", pregunta: "¿Cuál es el objeto raíz del BOM que contiene a document?", opciones: ["screen", "window", "navigator", "frame"], correcta: 1, explicacion: "window representa la ventana del navegador." },
+      { asignatura: "Entorno Cliente", tema: "Tema 3: BOM", pregunta: "¿Qué característica tiene el objeto screen?", opciones: ["Permite cambiar brillo", "Es de solo lectura", "Guarda historial", "Borra cookies"], correcta: 1, explicacion: "screen solo expone datos de lectura sobre la pantalla." },
+      { asignatura: "Entorno Cliente", tema: "Tema 3: BOM", pregunta: "¿Qué método inicializa un objeto creado con una clase?", opciones: ["init()", "new()", "constructor", "extends"], correcta: 2, explicacion: "constructor se ejecuta al instanciar con new." },
+      { asignatura: "Entorno Cliente", tema: "Tema 3: BOM", pregunta: "¿Qué devuelve Math.abs('-1')?", opciones: ["-1", "1", "NaN", "undefined"], correcta: 1, explicacion: "Convierte el string y devuelve el valor absoluto: 1." },
+      { asignatura: "Entorno Cliente", tema: "Tema 3: BOM", pregunta: "¿Qué propiedad gestiona las cookies en JS?", opciones: ["window.cookies", "document.cookie", "screen.cookie", "history.cookie"], correcta: 1, explicacion: "document.cookie permite leer y escribir cookies." },
+      { asignatura: "Entorno Cliente", tema: "Tema 4: Arrays y objetos", pregunta: "¿Cuál NO es una función predefinida de JS?", opciones: ["parseInt()", "parseFloat()", "parseString()", "isNaN()"], correcta: 2, explicacion: "parseString() no existe en JavaScript." },
+      { asignatura: "Entorno Cliente", tema: "Tema 4: Arrays y objetos", pregunta: "¿Qué método elimina y devuelve el último elemento de un array?", opciones: ["push()", "pop()", "shift()", "unshift()"], correcta: 1, explicacion: "pop() extrae el último elemento." },
+      { asignatura: "Entorno Cliente", tema: "Tema 4: Arrays y objetos", pregunta: "¿Qué método añade elementos al final de un array?", opciones: ["pop()", "push()", "slice()", "shift()"], correcta: 1, explicacion: "push() agrega al final." },
+      { asignatura: "Entorno Cliente", tema: "Tema 4: Arrays y objetos", pregunta: "¿Qué propiedad devuelve la longitud de un array?", opciones: ["size", "count", "length", "total"], correcta: 2, explicacion: "length indica el número de elementos." },
+      { asignatura: "Entorno Cliente", tema: "Tema 4: Arrays y objetos", pregunta: "¿Cuándo devuelve true la función isNaN(x)?", opciones: ["Si x no es un número", "Si x es entero", "Si x es 0", "Si x es true"], correcta: 0, explicacion: "isNaN = is Not a Number." },
+      { asignatura: "Entorno Cliente", tema: "Tema 5: Eventos y formularios", pregunta: "¿Qué evento se dispara primero al hacer clic?", opciones: ["onclick", "onmouseup", "onmousedown", "onfocus"], correcta: 2, explicacion: "Primero se presiona (onmousedown)." },
+      { asignatura: "Entorno Cliente", tema: "Tema 5: Eventos y formularios", pregunta: "¿Qué método cancela la acción por defecto de un evento?", opciones: ["preventDefault()", "stopPropagation()", "cancel()", "abort()"], correcta: 0, explicacion: "preventDefault() evita el envío o navegación por defecto." },
+      { asignatura: "Entorno Cliente", tema: "Tema 5: Eventos y formularios", pregunta: "¿Qué atributo HTML indica la URL destino de un formulario?", opciones: ["method", "target", "action", "enctype"], correcta: 2, explicacion: "action define la ruta de envío." },
+      { asignatura: "Entorno Cliente", tema: "Tema 5: Eventos y formularios", pregunta: "¿Qué método HTTP envía datos en el cuerpo de la petición?", opciones: ["GET", "POST", "HEAD", "OPTION"], correcta: 1, explicacion: "POST no expone los parámetros en la URL." },
+      { asignatura: "Entorno Cliente", tema: "Tema 6: DOM", pregunta: "¿De qué nodo derivan todos los demás en el DOM?", opciones: ["window", "body", "Document", "head"], correcta: 2, explicacion: "Document es la raíz del árbol DOM." },
+      { asignatura: "Entorno Cliente", tema: "Tema 6: DOM", pregunta: "¿Qué método selecciona un elemento por su id?", opciones: ["querySelectorAll()", "getElementById()", "getElementsByTagName()", "findById()"], correcta: 1, explicacion: "getElementById() devuelve el nodo único." },
+      { asignatura: "Entorno Cliente", tema: "Tema 6: DOM", pregunta: "¿Qué método estándar añade múltiples escuchadores a un nodo?", opciones: ["onclick =", "attachEvent()", "addEventListener()", "listen()"], correcta: 2, explicacion: "addEventListener() no sobrescribe eventos previos." },
+      { asignatura: "Entorno Cliente", tema: "Tema 7: AJAX", pregunta: "¿Qué objeto clásico se usa para AJAX en JS?", opciones: ["JSONParser", "AsyncLoader", "ServerRequest", "XMLHttpRequest"], correcta: 3, explicacion: "XMLHttpRequest realiza peticiones asíncronas." },
+      { asignatura: "Entorno Cliente", tema: "Tema 7: AJAX", pregunta: "¿Cuál es la principal ventaja de AJAX?", opciones: ["No usa servidor", "Actualiza partes de la web sin recargarla", "Sustituye a CSS", "Oculta HTML"], correcta: 1, explicacion: "Mejora la fluidez actualizando solo lo necesario." },
+      { asignatura: "Entorno Cliente", tema: "Tema 7: AJAX", pregunta: "¿Qué API moderna basada en promesas sustituye habitualmente a XMLHttpRequest?", opciones: ["fetch()", "pull()", "load()", "getJSON()"], correcta: 0, explicacion: "fetch() es el estándar moderno para peticiones HTTP." },
+
+      // ==================== DISEÑO DE INTERFACES WEB (30) ====================
+      { asignatura: "Diseño de Interfaces", tema: "Tema 1: Planificación", pregunta: "¿Qué colores componen el modelo RGB?", opciones: ["Rojo, verde y azul", "Cian, magenta y amarillo", "Rojo, amarillo y azul", "Blanco y negro"], correcta: 0, explicacion: "RGB = Red, Green, Blue." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 1: Planificación", pregunta: "¿Cuál NO es una propiedad CSS de tipografía?", opciones: ["font-family", "font-size", "font-weight", "font-low"], correcta: 3, explicacion: "font-low no existe en CSS." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 1: Planificación", pregunta: "¿Qué es un CMS?", opciones: ["Gestor de contenidos", "Servidor web", "Lenguaje de estilos", "Protocolo de red"], correcta: 0, explicacion: "Content Management System (ej. WordPress)." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 1: Planificación", pregunta: "¿Qué extensión debe tener un archivo HTML?", opciones: [".html", ".css", ".js", ".php"], correcta: 0, explicacion: ".html o .htm identifica documentos web." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 1: Planificación", pregunta: "¿Qué documento define colores, tipografías e iconos de una web?", opciones: ["Guía de estilos", "Sitemap XML", "robots.txt", "htaccess"], correcta: 0, explicacion: "La guía de estilos unifica la identidad visual." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 2: Estilos CSS", pregunta: "¿Cuál es la forma recomendada de enlazar CSS?", opciones: ["En línea", "Hoja externa .css", "Dentro de JS", "Con etiquetas font"], correcta: 1, explicacion: "Facilita el mantenimiento y la caché." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 2: Estilos CSS", pregunta: "¿Qué es SASS?", opciones: ["Framework JS", "Preprocesador CSS", "Base de datos", "Editor de imágenes"], correcta: 1, explicacion: "Permite variables, anidamiento y mixins." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 2: Estilos CSS", pregunta: "¿Qué selector CSS apunta a un id único?", opciones: [".nombre", "#nombre", "nombre", "*nombre"], correcta: 1, explicacion: "# selecciona por id; . por clase." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 2: Estilos CSS", pregunta: "¿Qué selector CSS apunta a una clase?", opciones: ["#clase", ".clase", "clase()", "&clase"], correcta: 1, explicacion: "El punto (.) indica clase CSS." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 2: Estilos CSS", pregunta: "¿Qué propiedad controla el espacio interior de una caja?", opciones: ["margin", "padding", "border", "outline"], correcta: 1, explicacion: "padding es relleno interno; margin es externo." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 3: Multimedia", pregunta: "¿Qué atributo HTML5 muestra los controles de <video>?", opciones: ["controls", "preload", "loadplay", "buttons"], correcta: 0, explicacion: "controls activa play, pausa y volumen." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 3: Multimedia", pregunta: "¿Para qué sirve el atributo poster en <video>?", opciones: ["Imagen de portada previa", "Tamaño del marco", "Repetir en bucle", "Quitar audio"], correcta: 0, explicacion: "Se muestra antes de pulsar reproducir." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 3: Multimedia", pregunta: "¿Es recomendable poner audio automático de fondo en una web?", opciones: ["Verdadero", "Falso"], correcta: 1, explicacion: "Perjudica la experiencia y accesibilidad." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 3: Multimedia", pregunta: "¿Qué atributo reproduce un vídeo automáticamente al cargar?", opciones: ["autoplay", "startnow", "playauto", "run"], correcta: 0, explicacion: "Los navegadores suelen exigir además muted." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 3: Multimedia", pregunta: "¿Qué formato de imagen soporta transparencia y compresión sin pérdida?", opciones: ["JPG", "PNG", "BMP", "TIFF"], correcta: 1, explicacion: "PNG soporta canal alfa." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 4: Interactividad", pregunta: "¿Qué es lo primero para usar jQuery en un HTML?", opciones: ["Cargar la librería", "Instalar Apache", "Usar PHP", "Crear un JSON"], correcta: 0, explicacion: "Se enlaza en local o vía CDN." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 4: Interactividad", pregunta: "¿Para qué sirve el método off() en jQuery?", opciones: ["Apagar el PC", "Eliminar eventos de un elemento", "Ocultar un div", "Cerrar pestaña"], correcta: 1, explicacion: "Desasocia manejadores de eventos." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 4: Interactividad", pregunta: "¿Qué símbolo es el alias habitual de jQuery?", opciones: ["#", "$", "@", "%"], correcta: 1, explicacion: "$ equivale a jQuery." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 4: Interactividad", pregunta: "¿Qué propiedad CSS permite animaciones suaves al cambiar un estado?", opciones: ["transition", "position", "display", "float"], correcta: 0, explicacion: "transition interpola cambios entre propiedades." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 4: Interactividad", pregunta: "¿Qué regla CSS permite adaptar el diseño a distintos tamaños de pantalla?", opciones: ["@media", "@import", "@font-face", "@charset"], correcta: 0, explicacion: "Las media queries habilitan el diseño responsive." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 5: Usabilidad", pregunta: "¿Qué modelo de layout CSS está pensado para una sola dimensión (fila o columna)?", opciones: ["Flexbox", "Grid", "Float", "Table"], correcta: 0, explicacion: "Flexbox es unidimensional; Grid es bidimensional." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 5: Usabilidad", pregunta: "¿Qué modelo de layout CSS está pensado para filas y columnas a la vez?", opciones: ["Flexbox", "CSS Grid", "Inline", "Static"], correcta: 1, explicacion: "CSS Grid gestiona rejillas 2D." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 5: Usabilidad", pregunta: "¿Qué significa diseño responsive?", opciones: ["Que responde rápido", "Que se adapta a cualquier pantalla", "Que solo va en móvil", "Que usa jQuery"], correcta: 1, explicacion: "Adapta layout a móvil, tablet y escritorio." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 6: Accesibilidad y UX", pregunta: "¿A qué principio de accesibilidad alude la semántica y lectura fácil?", opciones: ["Perceptibilidad", "Operabilidad", "Comprensibilidad", "Robustez"], correcta: 2, explicacion: "Comprensibilidad facilita entender contenido y navegación." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 6: Accesibilidad y UX", pregunta: "¿Qué significan UI y UX?", opciones: ["User Interface y User Experience", "Universal Internet y User XML", "Unique Index y User Ext", "Unit Input y Unit Output"], correcta: 0, explicacion: "UI = interfaz visual, UX = experiencia global." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 6: Accesibilidad y UX", pregunta: "¿Qué atributo de <img> ofrece texto alternativo para lectores de pantalla?", opciones: ["title", "alt", "src", "href"], correcta: 1, explicacion: "alt es esencial para accesibilidad." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 6: Accesibilidad y UX", pregunta: "¿Qué organismo define las pautas WCAG?", opciones: ["W3C", "ISO", "IEEE", "NASA"], correcta: 0, explicacion: "El consorcio W3C mantiene los estándares web." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 6: Accesibilidad y UX", pregunta: "¿Qué niveles de conformidad existen en WCAG?", opciones: ["A, AA y AAA", "1, 2 y 3", "Bajo y Alto", "Básico y Pro"], correcta: 0, explicacion: "A es mínimo, AA es estándar habitual y AAA el máximo." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 6: Accesibilidad y UX", pregunta: "¿Qué garantiza un buen contraste entre texto y fondo?", opciones: ["Mejor legibilidad", "Menor peso de archivo", "Más velocidad HTTP", "Mejor SQL"], correcta: 0, explicacion: "Facilita la lectura a todos los usuarios." },
+      { asignatura: "Diseño de Interfaces", tema: "Tema 6: Accesibilidad y UX", pregunta: "¿Para qué sirve el atributo tabindex?", opciones: ["Controlar el orden de foco con teclado", "Crear tablas", "Cambiar colores", "Insertar enlaces"], correcta: 0, explicacion: "Clave para usuarios que navegan con teclado." },
+
+      // ==================== ENTORNO SERVIDOR (30) ====================
+      { asignatura: "Entorno Servidor", tema: "Tema 1: Arquitecturas", pregunta: "En una web dinámica, ¿qué transforma la petición del usuario en el servidor?", opciones: ["Compilador", "Biblioteca", "Protocolo", "Intérprete"], correcta: 3, explicacion: "El intérprete ejecuta el script en servidor." },
+      { asignatura: "Entorno Servidor", tema: "Tema 1: Arquitecturas", pregunta: "¿Dónde se ejecuta el código PHP?", opciones: ["En el navegador", "En el servidor web", "En CSS", "En la caché DNS"], correcta: 1, explicacion: "El cliente solo recibe el HTML generado." },
+      { asignatura: "Entorno Servidor", tema: "Tema 1: Arquitecturas", pregunta: "¿Con qué carácter empiezan las variables en PHP?", opciones: ["@", "#", "$", "%"], correcta: 2, explicacion: "Todas las variables en PHP llevan $." },
+      { asignatura: "Entorno Servidor", tema: "Tema 1: Arquitecturas", pregunta: "¿Qué etiquetas abren y cierran un bloque PHP?", opciones: ["<?php ... ?>", "<script> ... <\/script>", "<php> ... </php>", "<!-- ... -->"], correcta: 0, explicacion: "Es la sintaxis estándar de PHP." },
+      { asignatura: "Entorno Servidor", tema: "Tema 1: Arquitecturas", pregunta: "¿Qué función en PHP muestra texto en la salida?", opciones: ["echo", "console.log", "print_r_only", "write"], correcta: 0, explicacion: "echo y print emiten salida HTML." },
+      { asignatura: "Entorno Servidor", tema: "Tema 2: Arrays y funciones", pregunta: "¿Qué superglobal PHP recoge datos enviados por POST?", opciones: ["$_GET", "$_POST", "$_SESSION", "$_COOKIE"], correcta: 1, explicacion: "$_POST almacena parámetros del cuerpo HTTP." },
+      { asignatura: "Entorno Servidor", tema: "Tema 2: Arrays y funciones", pregunta: "¿Qué superglobal PHP recoge parámetros de la URL?", opciones: ["$_GET", "$_POST", "$_FILES", "$_ENV"], correcta: 0, explicacion: "$_GET lee la query string de la URL." },
+      { asignatura: "Entorno Servidor", tema: "Tema 2: Arrays y funciones", pregunta: "¿Qué operador concatena cadenas en PHP?", opciones: ["+", ".", "&", "||"], correcta: 1, explicacion: "En PHP el punto (.) concatena strings." },
+      { asignatura: "Entorno Servidor", tema: "Tema 2: Arrays y funciones", pregunta: "¿Qué sentencia incluye otro archivo PHP y detiene la ejecución si falla?", opciones: ["include", "require", "import", "load"], correcta: 1, explicacion: "require genera error fatal si no existe el archivo." },
+      { asignatura: "Entorno Servidor", tema: "Tema 2: Arrays y funciones", pregunta: "¿Qué función comprueba si una variable está definida y no es null?", opciones: ["isset()", "empty()", "is_array()", "count()"], correcta: 0, explicacion: "isset() devuelve true si existe y no es null." },
+      { asignatura: "Entorno Servidor", tema: "Tema 3: Bases de datos", pregunta: "¿Qué extensión PHP orientada a objetos permite conectar a múltiples SGBD?", opciones: ["PDO", "mysql_", "ftp", "curl"], correcta: 0, explicacion: "PDO abstrae el acceso a distintas bases de datos." },
+      { asignatura: "Entorno Servidor", tema: "Tema 3: Bases de datos", pregunta: "¿Qué técnica evita ataques de inyección SQL?", opciones: ["Concatenar variables", "Consultas preparadas", "Usar GET", "Ocultar CSS"], correcta: 1, explicacion: "Las consultas preparadas separan datos de SQL." },
+      { asignatura: "Entorno Servidor", tema: "Tema 3: Bases de datos", pregunta: "¿Qué sentencia SQL consulta registros?", opciones: ["INSERT", "SELECT", "DELETE", "UPDATE"], correcta: 1, explicacion: "SELECT recupera filas." },
+      { asignatura: "Entorno Servidor", tema: "Tema 3: Bases de datos", pregunta: "¿Qué sentencia SQL modifica registros existentes?", opciones: ["UPDATE", "INSERT", "SELECT", "DROP"], correcta: 0, explicacion: "UPDATE actualiza valores." },
+      { asignatura: "Entorno Servidor", tema: "Tema 3: Bases de datos", pregunta: "¿Qué sentencia SQL borra registros de una tabla?", opciones: ["DELETE", "REMOVE", "DROP", "CLEAR"], correcta: 0, explicacion: "DELETE elimina filas; DROP borra la tabla." },
+      { asignatura: "Entorno Servidor", tema: "Tema 4: Sesiones y seguridad", pregunta: "¿Para qué sirven las sesiones en PHP?", opciones: ["Mantener estado del usuario en servidor", "Cambiar estilos", "Comprimir JS", "Editar imágenes"], correcta: 0, explicacion: "Identifican al usuario entre peticiones." },
+      { asignatura: "Entorno Servidor", tema: "Tema 4: Sesiones y seguridad", pregunta: "¿Qué función debe llamarse antes de usar $_SESSION?", opciones: ["session_start()", "session_open()", "start_session()", "init_session()"], correcta: 0, explicacion: "Inicia o reanuda la sesión actual." },
+      { asignatura: "Entorno Servidor", tema: "Tema 4: Sesiones y seguridad", pregunta: "¿Qué es una ACL en seguridad web?", opciones: ["Lista de control de permisos", "Tipo de cookie", "Protocolo de correo", "Motor SQL"], correcta: 0, explicacion: "Access Control List define permisos por usuario/rol." },
+      { asignatura: "Entorno Servidor", tema: "Tema 4: Sesiones y seguridad", pregunta: "¿Qué función PHP genera un hash seguro para contraseñas?", opciones: ["password_hash()", "md5()", "sha1()", "base64_encode()"], correcta: 0, explicacion: "password_hash() usa algoritmos seguros con sal." },
+      { asignatura: "Entorno Servidor", tema: "Tema 4: Sesiones y seguridad", pregunta: "¿Qué función verifica una contraseña contra su hash?", opciones: ["password_verify()", "check_pass()", "hash_equals_raw()", "md5_check()"], correcta: 0, explicacion: "Es el complemento de password_hash()." },
+      { asignatura: "Entorno Servidor", tema: "Tema 4: Sesiones y seguridad", pregunta: "¿Qué función destruye los datos de la sesión actual?", opciones: ["session_destroy()", "session_close()", "unset_all()", "cookie_clear()"], correcta: 0, explicacion: "Finaliza la sesión en el servidor." },
+      { asignatura: "Entorno Servidor", tema: "Tema 4: Sesiones y seguridad", pregunta: "¿Dónde se almacenan físicamente las cookies?", opciones: ["En el navegador cliente", "Solo en MySQL", "En el DNS", "En el router"], correcta: 0, explicacion: "Las cookies se guardan en el equipo del cliente." },
+      { asignatura: "Entorno Servidor", tema: "Tema 4: Sesiones y seguridad", pregunta: "¿Cuál es el objetivo de las pruebas unitarias?", opciones: ["Probar funciones o módulos de forma aislada", "Diseñar logotipos", "Subir por FTP", "Configurar DNS"], correcta: 0, explicacion: "Validan la lógica de cada unidad." },
+      { asignatura: "Entorno Servidor", tema: "Tema 5: MVC", pregunta: "¿Cuáles son las capas del patrón MVC?", opciones: ["Modelo, Vista y Controlador", "Módulo, Variable y Clase", "MySQL, HTML y CSS", "Memoria, Vídeo y Caché"], correcta: 0, explicacion: "Separa datos, interfaz y control." },
+      { asignatura: "Entorno Servidor", tema: "Tema 5: MVC", pregunta: "¿Qué capa MVC gestiona los datos y la BD?", opciones: ["Modelo", "Vista", "Controlador", "Router"], correcta: 0, explicacion: "El Modelo encapsula lógica de negocio y datos." },
